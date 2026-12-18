@@ -1,0 +1,140 @@
+{
+  "datasetName": "phishtrap_full.csv (80/20 stratified split)",
+  "totalSamples": 19952,
+  "trainSamples": 15961,
+  "testSamples": 3991,
+  "models": [
+    {
+      "id": "random_forest",
+      "name": "Random Forest Classifier",
+      "isPrimary": true,
+      "accuracy": 0.8504,
+      "precision": 0.8762,
+      "recall": 0.816,
+      "f1Score": 0.8451,
+      "rocAuc": 0.9168,
+      "confusionMatrix": {
+        "trueNegative": 1766,
+        "falsePositive": 230,
+        "falseNegative": 367,
+        "truePositive": 1628
+      },
+      "notes": "Saved production artifact (models/phishing_model.pkl) trained on 16 lexical URL features."
+    },
+    {
+      "id": "logistic_regression",
+      "name": "Logistic Regression (Baseline)",
+      "isPrimary": false,
+      "accuracy": 0.8301,
+      "precision": 0.8577,
+      "recall": 0.7915,
+      "f1Score": 0.8233,
+      "rocAuc": 0.9102,
+      "confusionMatrix": {
+        "trueNegative": 1734,
+        "falsePositive": 262,
+        "falseNegative": 416,
+        "truePositive": 1579
+      },
+      "notes": "Linear baseline evaluated alongside Random Forest in src/evaluate.py."
+    }
+  ],
+  "featureImportances": [
+    {
+      "feature": "entropy",
+      "label": "Shannon Entropy",
+      "importance": 0.257347,
+      "description": "Randomness of characters across the URL string"
+    },
+    {
+      "feature": "domain_length",
+      "label": "Domain Length",
+      "importance": 0.193699,
+      "description": "Character length of the resolved hostname"
+    },
+    {
+      "feature": "url_length",
+      "label": "URL Length",
+      "importance": 0.173104,
+      "description": "Total character length of the submitted URL"
+    },
+    {
+      "feature": "digit_count",
+      "label": "Digit Count",
+      "importance": 0.096162,
+      "description": "Numeric characters embedded inside the URL"
+    },
+    {
+      "feature": "tld_length",
+      "label": "TLD Length",
+      "importance": 0.079404,
+      "description": "Character length of the top-level domain"
+    },
+    {
+      "feature": "trusted_tld",
+      "label": "Trusted TLD",
+      "importance": 0.060551,
+      "description": "1 if TLD is in com/org/net/edu/gov/mil/int, else 0"
+    },
+    {
+      "feature": "subdomain_count",
+      "label": "Subdomain Depth",
+      "importance": 0.056859,
+      "description": "Extra domain labels beyond root domain + TLD"
+    },
+    {
+      "feature": "special_char_count",
+      "label": "Special Characters",
+      "importance": 0.053692,
+      "description": "Count of non-alphanumeric symbols in the URL"
+    },
+    {
+      "feature": "hyphen_count",
+      "label": "Hyphen Count",
+      "importance": 0.02413,
+      "description": "Total '-' characters (often abused in lookalike domains)"
+    },
+    {
+      "feature": "is_domain_ip",
+      "label": "IP Hostname",
+      "importance": 0.004564,
+      "description": "1 if hostname is a raw IPv4 address instead of a domain"
+    },
+    {
+      "feature": "path_length",
+      "label": "Path Length",
+      "importance": 0.000259,
+      "description": "Character length of the URL path segment"
+    },
+    {
+      "feature": "path_depth",
+      "label": "Path Depth",
+      "importance": 0.000158,
+      "description": "Number of non-empty directory segments in path"
+    },
+    {
+      "feature": "protocol_exists",
+      "label": "Explicit Protocol",
+      "importance": 7e-05,
+      "description": "1 when scheme (http:// or https://) is present"
+    },
+    {
+      "feature": "query_param_count",
+      "label": "Query Parameters",
+      "importance": 0.0,
+      "description": "Number of query key-value segments after '?'"
+    },
+    {
+      "feature": "has_at_symbol",
+      "label": "Contains @ Symbol",
+      "importance": 0.0,
+      "description": "1 if '@' appears in the URL (credential/redirect trick)"
+    },
+    {
+      "feature": "has_double_slash_redirect",
+      "label": "Double-Slash Redirect",
+      "importance": 0.0,
+      "description": "1 if '//' appears inside the URL path"
+    }
+  ]
+}
